@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novel Reader Sederhana</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f5f5;
+    }
+    header {
+        background: #3b82f6;
+        padding: 15px;
+        color: white;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+    }
+    .container { padding: 15px; }
+    .novel-card {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+    .btn {
+        display: inline-block;
+        padding: 10px;
+        background: #3b82f6;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 10px;
+    }
+    .chapter-list a {
+        display: block;
+        padding: 10px;
+        background: white;
+        margin: 5px 0;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #333;
+    }
+    .reader {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        line-height: 1.8;
+    }
+    .nav-btns {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+    .small-btn {
+        padding: 10px;
+        background: #3b82f6;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        width: 48%;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<header>Novel Reader</header>
+
+<div class="container" id="home">
+    <h2>Daftar Novel</h2>
+
+    <!-- ============================
+         ISI NOVEL MANUAL DI SINI
+         ============================ -->
+    <div class="novel-card">
+        <h3>Novel Contoh</h3>
+        <p>Genre: Fantasi</p>
+        <a class="btn" href="#detail" onclick="openNovel()">Baca</a>
+    </div>
+
+</div>
+
+<!-- ===========================================================
+     DETAIL NOVEL
+     =========================================================== -->
+<div class="container" id="detail" style="display:none;">
+    <h2 id="novel-title">Novel Contoh</h2>
+    <p id="novel-desc">Ini hanya contoh sinopsis novel.</p>
+
+    <h3>Daftar Chapter</h3>
+    <div class="chapter-list" id="chapter-list"></div>
+
+    <a class="btn" href="#home" onclick="goHome()">Kembali</a>
+</div>
+
+<!-- ===========================================================
+     HALAMAN BACA
+     =========================================================== -->
+<div class="container" id="reader-page" style="display:none;">
+    <h2 id="chapter-title">Judul Chapter</h2>
+
+    <div class="reader" id="chapter-content">
+        <!-- Isi bab akan muncul di sini -->
+    </div>
+
+    <div class="nav-btns">
+        <a class="small-btn" id="prevBtn" onclick="prevChapter()">Prev</a>
+        <a class="small-btn" id="nextBtn" onclick="nextChapter()">Next</a>
+    </div>
+
+    <a class="btn" href="#detail" onclick="openNovel()">Daftar Chapter</a>
+</div>
+
+
+<script>
+/* =============================
+   DATA NOVEL & CHAPTER (ISI DI SINI)
+   ============================= */
+let novel = {
+    title: "Novel Contoh",
+    desc: "Sinopsis novel bisa kamu ganti sendiri.",
+    chapters: [
+        {
+            title: "Chapter 1: Awal",
+            content: "Ini isi chapter 1. Kamu bisa isi manual di sini."
+        },
+        {
+            title: "Chapter 2: Petualangan Dimulai",
+            content: "Ini isi chapter 2. Tambahkan teks sesukamu."
+        }
+    ]
+};
+
+let currentChapter = 0;
+
+
+/* Halaman Detail Novel */
+function openNovel() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("detail").style.display = "block";
+    document.getElementById("reader-page").style.display = "none";
+
+    document.getElementById("novel-title").innerText = novel.title;
+    document.getElementById("novel-desc").innerText = novel.desc;
+
+    let list = "";
+    novel.chapters.forEach((ch, i) => {
+        list += `<a href="#reader-page" onclick="openChapter(${i})">${ch.title}</a>`;
+    });
+    document.getElementById("chapter-list").innerHTML = list;
+}
+
+/* Baca Chapter */
+function openChapter(i) {
+    currentChapter = i;
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("reader-page").style.display = "block";
+
+    document.getElementById("chapter-title").innerText = novel.chapters[i].title;
+    document.getElementById("chapter-content").innerText = novel.chapters[i].content;
+
+    updateNavBtns();
+}
+
+/* Navigasi */
+function nextChapter() {
+    if (currentChapter < novel.chapters.length - 1) {
+        openChapter(currentChapter + 1);
+    }
+}
+
+function prevChapter() {
+    if (currentChapter > 0) {
+        openChapter(currentChapter - 1);
+    }
+}
+
+function updateNavBtns() {
+    document.getElementById("prevBtn").style.visibility = currentChapter === 0 ? "hidden" : "visible";
+    document.getElementById("nextBtn").style.visibility = currentChapter === novel.chapters.length - 1 ? "hidden" : "visible";
+}
+
+/* Kembali ke Home */
+function goHome() {
+    document.getElementById("home").style.display = "block";
+    document.getElementById("detail").style.display = "none";
+    document.getElementById("reader-page").style.display = "none";
+}
+</script>
+
+</body>
+</html>
